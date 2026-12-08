@@ -5,6 +5,7 @@ An unofficial conversion for the Rat Rig V-Core 4.1 500 IDEX: a single carriage 
 Status (2026-11-03): **development design, checked in CAD only.** Nothing is printed, bought or fitted. The Kalico config in `klipper/` is a draft: it loads cleanly in Kalico's offline batch mode but has not been run on the printer.
 
 - **Build documents:** [INSTALL.md](INSTALL.md) is the installation guide, and [BOM.md](BOM.md) (or `BOM.csv`) is the bill of materials.
+- **Build guide (PDF):** [INDX_Build_Guide.pdf](INDX_Build_Guide.pdf) walks through the gantry build step by step with SolidCraft pictures, then sets up INDX on this machine (wiring, Kalico, calibration, filament, printing, recovery), and ends with the bill of materials. Its sources are in `source/build_guide/`, its pictures in `images/guide/`.
 - **Print file:** `print/VC41_CoreXY12_INDX_PPSCF_QidiPlus4_06.3mf` holds every printed part.
 - **Where the files live:**
   - The working copy, where the scripts run, is `cad/2026-10-30-vc41-corexy12-indx/` in the Rat Rig record.
