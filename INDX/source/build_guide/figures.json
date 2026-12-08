@@ -1,0 +1,71 @@
+{
+ "cover": {
+  "file": "img/jpg/cover.jpg"
+ },
+ "overview": {
+  "file": "img/jpg/overview.jpg"
+ },
+ "s2_stripped": {
+  "file": "img/jpg/s2_stripped.jpg"
+ },
+ "s3_bed": {
+  "file": "img/jpg/s3_bed.jpg"
+ },
+ "s4_left": {
+  "file": "img/jpg/s4_left.jpg"
+ },
+ "s4_right": {
+  "file": "img/jpg/s4_right.jpg"
+ },
+ "s5_front": {
+  "file": "img/jpg/s5_front.jpg"
+ },
+ "s6_joints": {
+  "file": "img/jpg/s6_joints.jpg"
+ },
+ "s7_carriage": {
+  "file": "img/jpg/s7_carriage.jpg"
+ },
+ "s8_belts": {
+  "file": "img/jpg/s8_belts.jpg"
+ },
+ "s9_docks": {
+  "file": "img/jpg/s9_docks.jpg"
+ },
+ "s9_station": {
+  "file": "img/jpg/s9_station.jpg"
+ },
+ "s10_tubes": {
+  "file": "img/jpg/s10_tubes.jpg"
+ },
+ "s10_chain": {
+  "file": "img/jpg/s10_chain.jpg"
+ },
+ "s11_deck": {
+  "file": "img/jpg/s11_deck.jpg"
+ },
+ "i_head": {
+  "file": "img/jpg/i_head.jpg"
+ },
+ "i_docks": {
+  "file": "img/jpg/i_docks.jpg"
+ },
+ "i_dock_side": {
+  "file": "img/jpg/i_dock_side.jpg"
+ },
+ "i_tubes": {
+  "file": "img/jpg/i_tubes.jpg"
+ },
+ "i_chain": {
+  "file": "img/jpg/i_chain.jpg"
+ },
+ "i_front_plan": {
+  "file": "img/jpg/i_front_plan.jpg"
+ },
+ "i_station_top": {
+  "file": "img/jpg/i_station_top.jpg"
+ },
+ "i_bed_plan": {
+  "file": "img/jpg/i_bed_plan.jpg"
+ }
+}

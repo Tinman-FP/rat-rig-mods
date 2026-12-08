@@ -197,7 +197,7 @@ The stock side spool holders are no longer needed. You can leave them on or take
 3. **Snapshot first.** Copy the live printer's whole config folder, `variables.cfg` and its Klipper version somewhere safe. The draft is built on the GitHub copy of the config, and the live one may differ.
 4. **Firmware: Kalico.** Its INDX support and the INDX head's firmware are built in.
    - Switch the Klipper folder to Kalico and reflash the Octopus from it, with the same board settings as before.
-   - Flash the INDX head from the Kalico tree: `KCONFIG_CONFIG=board_configs/bondtech_indx_usb.config make`, then `make flash FLASH_DEVICE=04d8:e483`, with the head in bootloader mode (Bondtech's guide).
+   - Flash the INDX head from the Kalico tree, with the head in bootloader mode (CAN RESET jumper fitted at power-up): `KCONFIG_CONFIG=board_configs/bondtech_indx_usb.config make`, then `KCONFIG_CONFIG=board_configs/bondtech_indx_usb.config make flash FLASH_DEVICE=04d8:e483`. Keep `KCONFIG_CONFIG` on the flash line too, or make flashes with the tree's default config.
 5. **Config.** The draft is in `klipper/config/`; `klipper/README.md` lists every file.
    - Copy the new and changed files over the old ones.
    - Move the retired files out of the config folder (the list is in `klipper/README.md` and at the end of the new `printer.cfg`).
@@ -213,13 +213,13 @@ Keep a hand on the power switch for every first move.
 1. **Directions.** Run `STEPPER_BUZZ` on each motor. Check the CoreXY directions: motor A moves the head along X+Y, and motor B along X−Y.
 2. **Homing.** Y homes to the **rear** stop, never toward the docks. `klipper/config/homing_indx.cfg` homes Y then X twice each, ending 4 mm off the rear and left stops.
    - Start with the head in the middle of the bed. Run `G28 Y` alone, then `G28 X`, each with a hand on the power switch. If an axis stops before reaching its stop, lower that motor's `driver_SGTHRS`. If it hits the stop and keeps pushing, raise it. Then try again.
-   - Then run `G28`. Check the head goes to Y 388.8 before homing X, and never comes forward of Y 0 except to fetch T0.
-   - Repeatability: run `G28` five times. After each, send `G0 X250 Y250 F6000`, `M400`, then `GET_POSITION`, and note the `mcu:` numbers for `stepper_x` and `stepper_y`. They should agree within 16 (0.05 mm; one microstep is 0.003 mm).
+   - Then run `G28 X Y`. Check the head goes to Y 388.8 before homing X. Don't run a full `G28` until the load cell is calibrated (step 4): Z homes on it.
+   - Repeatability: run `G28 X Y` five times. After each, send `G0 X250 Y250 F6000`, `M400`, then `GET_POSITION`, and note the `mcu:` numbers for `stepper_x` and `stepper_y`. They should agree within 16 (0.05 mm; one microstep is 0.003 mm).
 3. **Limits.** Check the stops and soft limits: X −35 to 545, Y −41 to 488.8.
-4. **INDX head, in Bondtech's order.**
-   - Calibrate the load cell with the head empty (`CALIBRATE_LOAD_CELL`, then `SAVE_CONFIG`) before the first Z home. Z homes on it.
-   - Heater model: `INDX_CALIBRATE` with T0 seated by hand.
-   - Until the docks are measured INDX refuses to drive into them. Seat T0 by hand and run `MANUAL_TOOL_SEAT TOOL=0`, then `G28`.
+4. **INDX head, load cell first.** Z homes on the load cell, so nothing homes Z before this.
+   - With the head empty, run `CALIBRATE_LOAD_CELL`. Seat T0 by hand, empty of filament, run `CALIBRATE_LOAD_CELL_APPLY GRAMS=1600`, lift T0 off, then `SAVE_CONFIG`.
+   - Until the docks are measured INDX refuses to drive into them. Seat T0 by hand and run `MANUAL_TOOL_SEAT TOOL=0`, then the first full `G28`. Check Z probes at X 255, Y 242 and the head never comes forward of Y 0.
+   - Heater model, with T0 on the head: `INDX_CALIBRATE`, then `INDX_FAN_CALIBRATE` with the nozzle about 0.2 mm over clean PEI, then `SAVE_CONFIG`.
 5. **Z.** With the bed 20 mm higher, re-measure Z max (`position_max` 480 in `Motion_Z.cfg` is a placeholder). Then run `Z_TILT_ADJUST` and a mesh, both on the load cell with T0.
 6. **Docks.** Measure them with Bondtech's procedure (`CAL_SET_DOCK_Y`, `CALIBRATE_DOCK_X TOOL=n`). Paste the results into `INDX_Tools.cfg`, set `docks_calibrated: True` and `RESTART`. Then set the tool offsets (`CAL_Z`, and `CAL_ONE`/`TWO`/`THREE` or a test print for X/Y).
 7. **Purge stations.** Before the first purge, fit-check them with no filament, cold:
